@@ -2,10 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
-use App\Models\User;
 use App\Models\Pharmacie;
+use App\Models\User;
+use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
@@ -27,13 +26,13 @@ class UserSeeder extends Seeder
 
         foreach ($pharmacies as $index => $pharmacie) {
             User::create([
-                'name' => 'Pharmacien ' . $pharmacie->nom,
-                'email' => 'pharmacien' . ($index + 1) . '@mediplus.tg',
+                'name' => 'Pharmacien '.$pharmacie->nom,
+                'email' => 'pharmacien'.($index + 1).'@mediplus.tg',
                 'password' => Hash::make('password'),
                 'role' => 'pharmacien',
                 'pharmacie_id' => $pharmacie->id,
-                'telephone' => '90' . str_pad($index + 10, 6, '0', STR_PAD_LEFT),
-                'adresse' => $pharmacie->adresse . ', ' . $pharmacie->ville,
+                'telephone' => '90'.str_pad($index + 10, 6, '0', STR_PAD_LEFT),
+                'adresse' => $pharmacie->adresse.', '.$pharmacie->ville,
             ]);
         }
 

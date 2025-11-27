@@ -1,92 +1,122 @@
-@extends('app')
+@extends('layouts.app')
+
+@section('title', 'Modifier le Profil')
 
 @section('content')
-<div class="py-12">
-    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-        <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-            <div class="p-6 text-gray-900">
-                <h2 class="text-2xl font-bold mb-6">Modifier le profil</h2>
+<div class="container-fluid py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="card-title mb-0 fw-bold">
+                        <i class="fas fa-user-edit me-2 text-primary"></i>Modifier le Profil
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="{{ route('profile.update') }}">
+                        @csrf
+                        @method('patch')
 
-                <form method="POST" action="{{ route('profile.update') }}">
-                    @csrf
-                    @method('patch')
+                        <div class="row g-3">
+                            <!-- Nom -->
+                            <div class="col-md-6">
+                                <label for="name" class="form-label">Nom <span class="text-danger">*</span></label>
+                                <input type="text" name="name" id="name"
+                                       class="form-control @error('name') is-invalid @enderror"
+                                       value="{{ old('name', $user->name) }}" required>
+                                @error('name')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
 
-                    <div class="grid grid-cols-1 gap-6">
-                        <!-- Nom -->
-                        <div>
-                            <label for="name" class="block text-sm font-medium text-gray-700">Nom</label>
-                            <input type="text" name="name" id="name" value="{{ old('name', $user->name) }}"
-                                   class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500">
-                            @error('name')
-                                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-                            @enderror
+                            <!-- Email -->
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                                <input type="email" name="email" id="email"
+                                       class="form-control @error('email') is-invalid @enderror"
+                                       value="{{ old('email', $user->email) }}" required>
+                                @error('email')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <!-- Téléphone -->
+                            <div class="col-md-6">
+                                <label for="telephone" class="form-label">Téléphone</label>
+                                <input type="text" name="telephone" id="telephone"
+                                       class="form-control @error('telephone') is-invalid @enderror"
+                                       value="{{ old('telephone', $user->telephone) }}">
+                                @error('telephone')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <!-- Adresse -->
+                            <div class="col-12">
+                                <label for="adresse" class="form-label">Adresse</label>
+                                <textarea name="adresse" id="adresse" rows="3"
+                                          class="form-control @error('adresse') is-invalid @enderror">{{ old('adresse', $user->adresse) }}</textarea>
+                                @error('adresse')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
                         </div>
 
-                        <!-- Email -->
-                        <div>
-                            <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
-                            <input type="email" name="email" id="email" value="{{ old('email', $user->email) }}"
-                                   class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500">
-                            @error('email')
-                                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-                            @enderror
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-1"></i>Enregistrer les modifications
+                                </button>
+                                <a href="{{ url()->previous() }}" class="btn btn-outline-secondary">
+                                    <i class="fas fa-times me-1"></i>Annuler
+                                </a>
+                            </div>
+
+                            @if (session('status') === 'profile-updated')
+                                <span class="text-success">
+                                    <i class="fas fa-check-circle me-1"></i>Profil mis à jour avec succès
+                                </span>
+                            @endif
                         </div>
+                    </form>
+                </div>
+            </div>
 
-                        <!-- Téléphone -->
-                        <div>
-                            <label for="telephone" class="block text-sm font-medium text-gray-700">Téléphone</label>
-                            <input type="text" name="telephone" id="telephone" value="{{ old('telephone', $user->telephone) }}"
-                                   class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500">
-                            @error('telephone')
-                                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-                            @enderror
-                        </div>
-
-                        <!-- Adresse -->
-                        <div>
-                            <label for="adresse" class="block text-sm font-medium text-gray-700">Adresse</label>
-                            <textarea name="adresse" id="adresse"
-                                      class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500">{{ old('adresse', $user->adresse) }}</textarea>
-                            @error('adresse')
-                                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-                            @enderror
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-4 mt-6">
-                        <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">
-                            Enregistrer
-                        </button>
-
-                        @if (session('status') === 'profile-updated')
-                            <p class="text-sm text-gray-600">Profil mis à jour.</p>
-                        @endif
-                    </div>
-                </form>
-
-                <!-- Suppression de compte -->
-                <div class="mt-8 pt-8 border-t border-gray-200">
-                    <h3 class="text-lg font-medium text-gray-900">Supprimer le compte</h3>
-                    <p class="mt-1 text-sm text-gray-600">
+            <!-- Section suppression de compte -->
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="card-title mb-0 fw-bold text-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Supprimer le Compte
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-4">
                         Une fois votre compte supprimé, toutes ses ressources et données seront définitivement effacées.
+                        Avant de supprimer votre compte, veuillez télécharger toutes les données ou informations que vous souhaitez conserver.
                     </p>
 
-                    <form method="POST" action="{{ route('profile.destroy') }}" class="mt-4">
+                    <form method="POST" action="{{ route('profile.destroy') }}">
                         @csrf
                         @method('delete')
 
-                        <div class="mb-4">
-                            <label for="password" class="block text-sm font-medium text-gray-700">Mot de passe actuel</label>
-                            <input type="password" name="password" id="password"
-                                   class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500">
-                            @error('password')
-                                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-                            @enderror
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="password" class="form-label">Mot de passe actuel <span class="text-danger">*</span></label>
+                                <input type="password" name="password" id="password"
+                                       class="form-control @error('password') is-invalid @enderror"
+                                       placeholder="Entrez votre mot de passe pour confirmer" required>
+                                @error('password')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
                         </div>
 
-                        <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600">
-                            Supprimer le compte
-                        </button>
+                        <div class="mt-3">
+                            <button type="submit" class="btn btn-danger"
+                                    onclick="return confirm('Êtes-vous sûr de vouloir supprimer définitivement votre compte ? Cette action est irréversible.')">
+                                <i class="fas fa-trash me-1"></i>Supprimer définitivement mon compte
+                            </button>
+                        </div>
                     </form>
                 </div>
             </div>

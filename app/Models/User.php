@@ -18,6 +18,7 @@ class User extends Authenticatable
         'pharmacie_id',
         'telephone',
         'adresse',
+        'is_active', // ✅ AJOUT pour gérer l'état actif/inactif
     ];
 
     protected $hidden = [
@@ -25,11 +26,16 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    protected $attributes = [
+        'is_active' => true, // ✅ Par défaut actif
+    ];
+
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_active' => 'boolean', // ✅ CAST pour le statut actif
         ];
     }
 
@@ -65,6 +71,11 @@ class User extends Authenticatable
         return $query->where('role', 'admin');
     }
 
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
+
     // Helpers
     public function isAdmin()
     {
@@ -84,5 +95,17 @@ class User extends Authenticatable
     public function hasRole($role)
     {
         return $this->role === $role;
+    }
+
+    // ✅ NOUVEAU : Vérification si l'utilisateur a une pharmacie
+    public function hasPharmacie()
+    {
+        return $this->pharmacie_id !== null;
+    }
+
+    // ✅ NOUVEAU : Vérification si l'utilisateur est actif
+    public function isActive()
+    {
+        return $this->is_active === true;
     }
 }

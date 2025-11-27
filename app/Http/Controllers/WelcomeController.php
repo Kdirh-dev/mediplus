@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\Pharmacie;
 use App\Models\Medicament;
+use App\Models\Pharmacie;
+use Illuminate\Http\Request;
 
 class WelcomeController extends Controller
 {
@@ -16,7 +16,7 @@ class WelcomeController extends Controller
             ->take(6)
             ->get();
 
-        $medicamentsPopulaires = Medicament::with(['stocks' => function($query) {
+        $medicamentsPopulaires = Medicament::with(['stocks' => function ($query) {
             $query->where('quantite', '>', 0);
         }])->take(8)->get();
 

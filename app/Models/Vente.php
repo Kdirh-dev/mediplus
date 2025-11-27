@@ -37,8 +37,8 @@ class Vente extends Model
     public function medicaments()
     {
         return $this->belongsToMany(Medicament::class, 'vente_medicament')
-                    ->withPivot('quantite', 'prix_unitaire', 'sous_total')
-                    ->withTimestamps();
+            ->withPivot('quantite', 'prix_unitaire', 'sous_total')
+            ->withTimestamps();
     }
 
     // Boot method pour générer le numéro de vente
@@ -47,7 +47,7 @@ class Vente extends Model
         parent::boot();
 
         static::creating(function ($vente) {
-            $vente->numero_vente = 'VNT-' . date('Ymd') . '-' . str_pad(static::count() + 1, 4, '0', STR_PAD_LEFT);
+            $vente->numero_vente = 'VNT-'.date('Ymd').'-'.str_pad(static::whereDate('created_at', today())->count() + 1, 4, '0', STR_PAD_LEFT);
         });
     }
 
@@ -67,19 +67,39 @@ class Vente extends Model
         return $query->whereBetween('created_at', [now()->startOfMonth(), now()->endOfMonth()]);
     }
 
+    // ✅ NOUVEAU : Scope pour les ventes d'une pharmacie
+    public function scopeForPharmacie($query, $pharmacieId)
+    {
+        return $query->where('pharmacie_id', $pharmacieId);
+    }
+
     // Méthodes utilitaires
     public function ajouterMedicament($medicamentId, $quantite, $prixUnitaire)
     {
         $this->medicaments()->attach($medicamentId, [
             'quantite' => $quantite,
             'prix_unitaire' => $prixUnitaire,
-            'sous_total' => $quantite * $prixUnitaire
+            'sous_total' => $quantite * $prixUnitaire,
         ]);
+
+        $this->recalculerMontantTotal();
     }
 
     public function recalculerMontantTotal()
     {
         $this->montant_total = $this->medicaments->sum('pivot.sous_total');
         $this->save();
+    }
+
+    // ✅ NOUVEAU : Obtenir le nombre d'articles vendus
+    public function getNombreArticlesAttribute()
+    {
+        return $this->medicaments->sum('pivot.quantite');
+    }
+
+    // ✅ NOUVEAU : Vérifier si la vente est récente (moins de 24h)
+    public function getEstRecenteAttribute()
+    {
+        return $this->created_at->gt(now()->subDay());
     }
 }

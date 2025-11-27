@@ -13,17 +13,17 @@ class PharmacieFactory extends Factory
             'Lomé' => ['Bè', 'Tokoin', 'Adidogomé', 'Agoè', 'Nyékonakpoè'],
             'Kara' => ['Kara-Centre', 'Kologou', 'Baga'],
             'Sokodé' => ['Sokodé-Centre', 'Kparatao', 'Tchamba'],
-             'Atakpamé' => ['Atakpamé-Centre', 'Ogou'],
+            'Atakpamé' => ['Atakpamé-Centre', 'Ogou'],
             'Dapaong' => ['Dapaong-Centre', 'Naki-Est'],
             'Tsévié' => ['Tsévié-Centre', 'Gbatopé'],
-            'Kpalimé' => ['Kpalimé-Centre', 'Agou', 'Badou']
+            'Kpalimé' => ['Kpalimé-Centre', 'Agou', 'Badou'],
         ];
 
         $ville = $this->faker->randomElement($villes);
         $quartier = $quartiers[$ville] ? $this->faker->randomElement($quartiers[$ville]) : null;
 
         return [
-            'nom' => 'Pharmacie ' . $this->faker->lastName(),
+            'nom' => 'Pharmacie '.$this->faker->lastName(),
             'adresse' => $this->faker->streetAddress(),
             'ville' => $ville,
             'quartier' => $quartier,

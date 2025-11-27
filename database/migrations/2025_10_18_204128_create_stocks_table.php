@@ -17,7 +17,7 @@ return new class extends Migration
             $table->date('date_expiration');
             $table->integer('seuil_alerte')->default(10);
             $table->timestamps();
-            
+
             // Contrainte d'unicité pour éviter les doublons
             $table->unique(['pharmacie_id', 'medicament_id']);
         });

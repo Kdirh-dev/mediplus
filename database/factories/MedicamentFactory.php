@@ -12,7 +12,7 @@ class MedicamentFactory extends Factory
         $dosages = ['500mg', '250mg', '100mg', '50mg', '1g', '5mg/ml', '10mg/g'];
 
         return [
-            'nom' => $this->faker->word() . ' ' . $this->faker->randomElement(['500', '250', '100']),
+            'nom' => $this->faker->word().' '.$this->faker->randomElement(['500', '250', '100']),
             'description' => $this->faker->sentence(),
             'forme_galenique' => $this->faker->randomElement($formes),
             'dosage' => $this->faker->randomElement($dosages),

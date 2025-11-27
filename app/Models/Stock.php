@@ -37,7 +37,8 @@ class Stock extends Model
     // Scopes
     public function scopeEnAlerte($query)
     {
-        return $query->where('quantite', '<=', \DB::raw('seuil_alerte'));
+        return $query->where('quantite', '<=', \DB::raw('seuil_alerte'))
+                    ->where('quantite', '>', 0);
     }
 
     public function scopePerimes($query)
@@ -55,10 +56,22 @@ class Stock extends Model
         return $query->where('quantite', '>', 0);
     }
 
+    // ✅ NOUVEAU : Scope pour les stocks d'une pharmacie
+    public function scopeForPharmacie($query, $pharmacieId)
+    {
+        return $query->where('pharmacie_id', $pharmacieId);
+    }
+
+    // ✅ NOUVEAU : Scope pour les stocks avec quantité positive
+    public function scopeDisponibles($query)
+    {
+        return $query->where('quantite', '>', 0);
+    }
+
     // Méthodes utilitaires
     public function estEnAlerte()
     {
-        return $this->quantite <= $this->seuil_alerte;
+        return $this->quantite <= $this->seuil_alerte && $this->quantite > 0;
     }
 
     public function estPerime()
@@ -68,6 +81,18 @@ class Stock extends Model
 
     public function joursAvantExpiration()
     {
-        return now()->diffInDays($this->date_expiration, false);
+        return (int) now()->diffInDays($this->date_expiration, false);
+    }
+
+    // ✅ NOUVEAU : Vérifier si le stock est faible
+    public function getEstFaibleAttribute()
+    {
+        return $this->estEnAlerte();
+    }
+
+    // ✅ NOUVEAU : Vérifier si le stock est épuisé
+    public function getEstEpuiseAttribute()
+    {
+        return $this->quantite == 0;
     }
 }

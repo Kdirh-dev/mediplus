@@ -60,6 +60,12 @@ class Reservation extends Model
         return $query->where('statut', 'annulee');
     }
 
+    // ✅ NOUVEAU : Scope pour les réservations d'une pharmacie
+    public function scopeForPharmacie($query, $pharmacieId)
+    {
+        return $query->where('pharmacie_id', $pharmacieId);
+    }
+
     // Méthodes utilitaires
     public function confirmer()
     {
@@ -75,12 +81,18 @@ class Reservation extends Model
     {
         $this->update([
             'statut' => 'recuperee',
-            'date_recuperation' => now()
+            'date_recuperation' => now(),
         ]);
     }
 
     public function peutEtreAnnulee()
     {
         return in_array($this->statut, ['en_attente', 'confirmee']);
+    }
+
+    // ✅ NOUVEAU : Vérifier si la réservation peut être confirmée
+    public function peutEtreConfirmee()
+    {
+        return $this->statut === 'en_attente';
     }
 }

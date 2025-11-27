@@ -63,10 +63,10 @@ class Pharmacie extends Model
 
     public function scopeDeGarde($query)
     {
-        return $query->whereHas('gardes', function($q) {
+        return $query->whereHas('gardes', function ($q) {
             $q->where('est_active', true)
-              ->where('date_debut', '<=', now())
-              ->where('date_fin', '>=', now());
+                ->where('date_debut', '<=', now())
+                ->where('date_fin', '>=', now());
         });
     }
 
@@ -84,6 +84,12 @@ class Pharmacie extends Model
     public function hasEnoughStock($medicamentId, $quantite)
     {
         $stock = $this->getStockForMedicament($medicamentId);
+
         return $stock && $stock->quantite >= $quantite;
+    }
+
+    public function getStocksDisponiblesAttribute()
+    {
+        return $this->stocks()->where('quantite', '>', 0)->count();
     }
 }

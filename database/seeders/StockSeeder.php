@@ -2,11 +2,10 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
-use App\Models\Stock;
-use App\Models\Pharmacie;
 use App\Models\Medicament;
+use App\Models\Pharmacie;
+use App\Models\Stock;
+use Illuminate\Database\Seeder;
 
 class StockSeeder extends Seeder
 {

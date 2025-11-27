@@ -41,8 +41,8 @@ class Medicament extends Model
     public function ventes()
     {
         return $this->belongsToMany(Vente::class, 'vente_medicament')
-                    ->withPivot('quantite', 'prix_unitaire', 'sous_total')
-                    ->withTimestamps();
+            ->withPivot('quantite', 'prix_unitaire', 'sous_total')
+            ->withTimestamps();
     }
 
     // Scopes
@@ -64,6 +64,6 @@ class Medicament extends Model
     public function scopeSearch($query, $search)
     {
         return $query->where('nom', 'like', "%{$search}%")
-                    ->orWhere('description', 'like', "%{$search}%");
+            ->orWhere('description', 'like', "%{$search}%");
     }
 }

@@ -2,10 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\Medicament;
-use App\Models\Category;
+use Illuminate\Database\Seeder;
 
 class MedicamentSeeder extends Seeder
 {
