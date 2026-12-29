@@ -33,7 +33,6 @@
             <option value="">Sélectionnez un rôle</option>
             <option value="client" {{ old('role') == 'client' ? 'selected' : '' }}>Client</option>
             <option value="pharmacien" {{ old('role') == 'pharmacien' ? 'selected' : '' }}>Pharmacien</option>
-            {{-- <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>Administrateur</option> --}}
         </select>
         @error('role')
             <div class="invalid-feedback">{{ $message }}</div>

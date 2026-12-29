@@ -38,7 +38,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('dashboard');
 
     // ==================== ADMIN ====================
-    Route::prefix('admin')->name('admin.')->group(function () {
+    Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
         Route::get('/dashboard', function () {
             if (!auth()->user()->isAdmin()) abort(403);
             return app(AdminDashboardController::class)->index();
@@ -59,7 +59,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     // ==================== PHARMACIEN ====================
-    Route::prefix('pharmacien')->name('pharmacien.')->group(function () {
+    Route::prefix('pharmacien')->name('pharmacien.')->middleware('role:pharmacien')->group(function () {
         Route::get('/dashboard', function () {
             if (!auth()->user()->isPharmacien()) abort(403);
             return app(PharmacienDashboardController::class)->index();
@@ -96,7 +96,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     // ==================== CLIENT ====================
-    Route::prefix('client')->name('client.')->group(function () {
+    Route::prefix('client')->name('client.')->middleware('role:client')->group(function () {
         Route::get('/dashboard', function () {
             if (!auth()->user()->isClient()) abort(403);
             return app(ClientDashboardController::class)->index();
